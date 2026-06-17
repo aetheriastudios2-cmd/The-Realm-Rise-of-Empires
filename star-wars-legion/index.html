@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Legion Skirmish</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ════════ SETUP SCREEN ════════ -->
+  <section id="screen-setup" class="screen active">
+    <div class="setup-box">
+      <h1 class="title">LEGION <span class="title-sub">SKIRMISH</span></h1>
+      <p class="tagline">A tactical squad-combat game inspired by the Star Wars&trade; Legion tabletop system.</p>
+
+      <div class="setup-group">
+        <div class="setup-label">Game Mode</div>
+        <div class="choice-row" id="mode-choice">
+          <button class="choice-btn active" data-mode="ai">vs AI</button>
+          <button class="choice-btn" data-mode="hotseat">Hotseat 2P</button>
+        </div>
+      </div>
+
+      <div class="setup-group" id="faction-group">
+        <div class="setup-label">Your Faction</div>
+        <div class="choice-row" id="faction-choice">
+          <button class="choice-btn active faction-rebel" data-faction="rebel">Rebel Alliance</button>
+          <button class="choice-btn faction-empire" data-faction="empire">Galactic Empire</button>
+        </div>
+      </div>
+
+      <button id="start-deploy-btn" class="btn-primary">Begin Deployment ➜</button>
+
+      <div class="rules-hint">
+        <strong>How it plays:</strong> Deploy your squad, then alternate activating one unit at a time —
+        move and take an action (Attack, Dodge, or Aim). Roll dice to resolve combat, rack up suppression,
+        hold the objectives, and break the enemy's will to fight.
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ DEPLOYMENT SCREEN ════════ -->
+  <section id="screen-deploy" class="screen">
+    <header class="topbar">
+      <div class="topbar-title">Deployment — <span id="deploy-side-label">Rebel Alliance</span></div>
+      <div class="topbar-hint">Select a unit, then click a highlighted zone tile to deploy it.</div>
+    </header>
+    <div class="battle-layout">
+      <aside class="roster-panel" id="deploy-roster"></aside>
+      <div class="board-wrap">
+        <div id="board-deploy" class="board"></div>
+      </div>
+      <aside class="roster-panel" id="deploy-roster-empty"></aside>
+    </div>
+  </section>
+
+  <!-- ════════ BATTLE SCREEN ════════ -->
+  <section id="screen-battle" class="screen">
+    <header class="topbar">
+      <div class="topbar-block">
+        <span class="rnd-label">Round</span><span id="round-num">1</span>/<span id="round-max">6</span>
+      </div>
+      <div class="topbar-block vp-block">
+        <span class="faction-tag faction-rebel">Rebels</span><span id="vp-rebel">0</span>
+        &nbsp;—&nbsp;
+        <span id="vp-empire">0</span><span class="faction-tag faction-empire">Empire</span>
+      </div>
+      <div class="topbar-block">
+        <span class="rnd-label">Active</span>
+        <span id="active-player-tag" class="faction-tag faction-rebel">Rebels</span>
+      </div>
+    </header>
+
+    <div class="battle-layout">
+      <aside class="roster-panel" id="roster-rebel"></aside>
+
+      <div class="board-wrap">
+        <div id="board-battle" class="board"></div>
+        <div id="action-bar">
+          <div id="action-info">Select one of your unactivated units to begin its activation.</div>
+          <div id="action-buttons"></div>
+        </div>
+      </div>
+
+      <aside class="roster-panel" id="roster-empire"></aside>
+    </div>
+
+    <div id="log-panel">
+      <div class="log-title">Battle Log</div>
+      <div id="log-feed"></div>
+    </div>
+  </section>
+
+  <!-- ════════ END SCREEN ════════ -->
+  <section id="screen-end" class="screen">
+    <div class="setup-box">
+      <h1 class="title" id="end-title">VICTORY</h1>
+      <div id="end-summary"></div>
+      <button id="restart-btn" class="btn-primary">New Battle ➜</button>
+    </div>
+  </section>
+
+  <!-- ════════ MODALS ════════ -->
+  <div id="modal-overlay" class="hidden">
+    <div id="modal-box">
+      <div id="modal-header">
+        <h3 id="modal-title">Title</h3>
+      </div>
+      <div id="modal-body"></div>
+      <div id="modal-footer"></div>
+    </div>
+  </div>
+
+</div>
+<script src="game.js"></script>
+</body>
+</html>
