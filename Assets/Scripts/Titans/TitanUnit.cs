@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using UnityEngine;
 using Titanforge.Core;
+using Titanforge.Combat;
 
 namespace Titanforge.Titans
 {
@@ -12,7 +13,7 @@ namespace Titanforge.Titans
     /// by TitanCombatController so this class stays a pure data + health
     /// component that any combat system can target via IDamageable.
     /// </summary>
-    public class TitanUnit : MonoBehaviour, IDamageable
+    public class TitanUnit : MonoBehaviour, ICombatTarget
     {
         [Header("Configuration")]
         [SerializeField] private TitanData data;
@@ -40,6 +41,8 @@ namespace Titanforge.Titans
         public int CurrentHealth => currentHealth;
         public int MaxHealth => stats.maxHealth;
         public bool IsDead => isDead;
+        public Faction TargetFaction => faction;
+        public Transform TargetTransform => transform;
 
         /// <summary>Raised on every health change: (current, max).</summary>
         public event Action<int, int> OnHealthChanged;
@@ -49,6 +52,16 @@ namespace Titanforge.Titans
 
         /// <summary>Raised when this Titan revives via Respawn().</summary>
         public event Action<TitanUnit> OnRespawned;
+
+        private void OnEnable()
+        {
+            BattlefieldManager.Instance?.Register(this);
+        }
+
+        private void OnDisable()
+        {
+            BattlefieldManager.Instance?.Unregister(this);
+        }
 
         /// <summary>
         /// Configures this unit for battle. Must be called by the spawner
